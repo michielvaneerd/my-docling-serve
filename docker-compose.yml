@@ -1,0 +1,16 @@
+services:
+  docling:
+    #image: ghcr.io/docling-project/docling-serve
+    image: my-docling-serve:latest
+    container_name: docling-serve
+    restart: unless-stopped
+    ports:
+      - 5001:5001
+    env_file:
+      - .env
+
+
+# Dit zie ik in de log:
+# Models downloaded into: models.
+# Docling can now be configured for running offline using the local artifacts.
+# Using the CLI: `docling --artifacts-path=models FILE`
